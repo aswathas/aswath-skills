@@ -83,7 +83,7 @@ Two ways in, and they are the same units.
 
 | Skill | What it does | Invoke |
 |---|---|---|
-| `aswath-token-guard` | Attributes every token to a cause, names the largest waste, applies the four habits that cut it. Also the entry point when a hook blocks a repeat read. | `/aswath-token-guard` |
+| `aswath-token-guard` | Attributes every token to a cause, names the largest waste, applies the four habits that cut it. Also the entry point when a hook blocks a repeat read, and the home of the turn guard - the critic wired into every harness that stops a simple task from sprawling into many tool calls. | `/aswath-token-guard` |
 | `aswath-token-ledger` | Raw per-session ledger: costliest tool outputs, files read twice, spend across sessions. Reads the transcript store directly. | `/aswath-token-ledger` |
 | `aswath-token-evaluator` | Per-session stats table, cause breakdown, measured vs counterfactual savings, before/after around the guard. | `/aswath-token-evaluator` |
 | `aswath-compact` | Measures what the session carries, distils it into a dense handoff, persists it so a later session resumes, and says how to actually release the window. | `/aswath-compact` |
