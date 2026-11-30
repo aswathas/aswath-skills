@@ -1,12 +1,45 @@
 ---
 name: aswath-token-guard
-description: Use when the user asks why a session is expensive, how much context is being used, what is wasting tokens, where the context window went, or before a long task that would grow the window. Measures the live session, attributes every token to a cause, names the largest waste, and applies the four habits that cut it. Also the entry point when a PreToolUse hook blocks a repeat read.
+description: Use when the user asks why a session is expensive, how much context is being used, what is wasting tokens, where the context window went, or before a long task that would grow the window. Measures the live session, attributes every token to a cause, names the largest waste, and applies the four habits that cut it. Also the entry point when a PreToolUse hook blocks a repeat read, and the home of the turn guard - the critic that stops a simple task from sprawling into many tool calls.
 ---
 
 # Aswath Token Guard — measure, then stop wasting
 
 Four habits, one measurement, no ceremony. The measurement tells you what the habits
 would have saved.
+
+## Step 0 — The turn guard (the critic)
+
+The habits below are advice. The turn guard is enforcement: it runs as a hook in every
+harness and denies the two kinds of waste that turn a simple task into a long one.
+
+```bash
+python ~/.agents/skills/aswath-token-guard/plugin/install-turn-guard.py
+```
+
+| Harness | Hook slots |
+|---|---|
+| Claude Code | `PreToolUse`, `UserPromptSubmit` |
+| MiniMax Code | `PreToolUse`, `UserPromptSubmit` |
+| Gemini CLI | `BeforeTool`, `BeforeAgent` |
+| Cursor | `beforeShellExecution`, `beforeMCPExecution`, `beforeSubmitPrompt` |
+
+It denies two things and nothing else:
+
+- **An exact repeat.** The same tool, the same arguments, already run in this turn.
+  The fifth repeat is denied.
+- **Runaway exploration.** Read-only calls past the turn's budget (20 by default) are
+  denied, three times, then left alone.
+
+On a prompt event it resets the counters and injects one line of critic advice, so the
+turn starts with the reminder rather than ending with the punishment.
+
+Tunable by environment variable: `TURN_GUARD_READ_BUDGET` (20),
+`TURN_GUARD_REPEAT_DENIES` (5), `TURN_GUARD_BUDGET_DENIES` (3),
+`TURN_GUARD_IDLE_SECONDS` (300, the silence that starts a new turn).
+
+`--uninstall` removes the wiring. It only touches its own hook entries; every other
+hook in the file is left alone.
 
 ## Step 1 — Measure
 
