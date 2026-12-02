@@ -1466,3 +1466,28 @@ marketplace carry version 1.9.0.
   which took the entries out and left the rest of `settings.json` parsing.
 - Consequence: `aswath-questions-ask` can no longer write anything until the user says `LOCK`, and
   after that it can write exactly one file. The rule is in the harness, not in the agent's memory.
+
+
+### D34 - the diary is a skill, not a fourth record system
+
+- Context: the estate already has `aswath-chronicle` (per-project audit trail in `docs/`) and
+  `aswath-record` (run/artifact ledger with sha256 and delivery). Both serve an agent's need to
+  reconstruct a repo. Neither is somewhere the person writes in the first person.
+- Decision: add `skills/workflow/aswath-works-done`, a thin wrapper over `worksdone.py`, that
+  appends short dated entries to an Obsidian vault folder that is its own private repo.
+- Reason: the diary answers a different question - "what did I ship, decide and learn" - and that
+  record has to survive beyond one agent's context and one repo's `docs/`. Putting it in a vault
+  means it is read in the tool the person already opens.
+- Rejected:
+  - A fourth folder inside each project's `docs/`. It fragments the diary across 29 repos, and the
+    whole point is one place to read.
+  - Writing entries into the `aswath-chronicle` ledger. That is a commit audit trail; its format is
+    about steps, not judgement.
+  - A public repo. Entries record failures, quota exhaustion and blunt self-assessment. Private by
+    default; visibility can change later without rewriting history.
+- Evidence: skill junctioned into `skills/` and `skills-active/`, readable from `.claude/skills`,
+  `.commandcode/skills`, `.config/opencode/skills` and `.codex/skills` (verified by reading
+  `SKILL.md` through each link). `catalog check` reports zero findings for `aswath-works-done`.
+  `worksdone.py stats` reports 1 day, 5 shipped, 4 decided, 6 learned.
+- Consequence: one skill install reaches every harness, because `.claude`, `.commandcode` and
+  `.config/opencode` all junction to `skills-active/` and `.codex` junctions to `skills/`.
