@@ -220,3 +220,13 @@ Template: `skills/workflow/aswath-commit-discipline/reference/record-templates.m
 - Work it caused: `skills/workflow/aswath-questions-ask/hooks/`, `skills/workflow/aswath-questions-ask/tests/`,
   `skills/workflow/aswath-questions-ask/references/write-guard.md`,
   `skills/workflow/aswath-questions-ask/install-hooks.ps1`, and the `SKILL.md` edits above.
+
+## 2026-12-02 - works-done diary, synced to every agent
+
+- Prompt: "after everything you log the decsiion in github create new folder called works done and
+  log everything short and sweet this will b elike diary ill watfch use md files so that i can open
+  this in bosidian also crate framework for this use use case finish this task autnoumously"
+- Prompt: "sysnc with all ai agents on the device"
+- Decision it produced: D34 (the diary is a skill, not a fourth record system).
+- Work it caused: `skills/workflow/aswath-works-done/SKILL.md`, the junctions into `skills/` and
+  `skills-active/`, and the `skills-active.list.json` keep entry.

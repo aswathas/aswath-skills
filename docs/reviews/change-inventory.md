@@ -533,3 +533,11 @@ Template: `skills/workflow/aswath-commit-discipline/reference/record-templates.m
 | `docs/reviews/change-inventory.md` | Added the table above; updated the D-number references | Contract requires one row per changed file | Every file in `git status -s` appears exactly once above |
 | `docs/reviews/prompts.md` | Added the 2026-11-25 write-guard entry; updated the D-number references | Contract requires the prompt trail to be recorded | Cross-checked against the session transcript |
 | `docs/superpowers/specs/2026-11-25-questions-ask-write-guard-design.md` | New: the approved design | A design that was approved in conversation has to be written down for the next reader | Read back |
+## 2026-12-02 - aswath-works-done: the personal diary as a skill
+
+| File | What changed | Why | How tested |
+|---|---|---|---|
+| `skills/workflow/aswath-works-done/SKILL.md` | New: the diary skill, its command table, entry shape, seven rules, and how it differs from `aswath-chronicle` and `aswath-record` | The estate had two machine-facing record systems and no person-facing one | Read back; commands match `worksdone.py --help` |
+| `docs/reviews/decision-log.md` | Added D34 | Contract requires the reasoning for a new skill | Decision ids unique in the file |
+| `docs/reviews/change-inventory.md` | Added this table | Contract requires one row per changed file | Every changed file appears above |
+| `docs/reviews/prompts.md` | Added the 2026-12-02 entry | Contract requires the prompt trail | Cross-checked against the session |
